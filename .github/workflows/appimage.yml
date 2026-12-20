@@ -97,10 +97,12 @@ jobs:
           ls -1 dist/ | sed 's/^/  + /'
 
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           name: appimage
           path: dist/
           if-no-files-found: error
+          retention-days: 1
 
   upload:
     needs: build
